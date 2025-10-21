@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      background: pink;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #d63384;
+    }
+
+    .buttons {
+      margin-top: 30px;
+    }
+
+    button {
+      font-size: 1.5em;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: white;
+      color: #ff4d6d;
+      border: 2px solid #ff4d6d;
+    }
+
+    #gif {
+      margin-top: 20px;
+      display: none;
+      max-width: 300px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="question">Athena, You Absolute Beautiful Soul. Will You Marry Me? ❤️</h1>
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+  <img id="gif" src="https://media1.tenor.com/m/UqTF3fIrM7YAAAAd/dog.gif" alt="Happy gif">
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const question = document.getElementById("question");
+    const gif = document.getElementById("gif");
+
+    let noCount = 0;
+    const noTexts = [
+      "Really?",
+      "Really Really?",
+      "Reconsider...",
+      "Think again...",
+      "I will rape you if you say no again..",
+      "You are raped (Cannot be undone)"
+    ];
+
+    yesBtn.addEventListener("click", () => {
+      question.textContent = "Good Girl ❤️";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      gif.style.display = "block";
+    });
+
+    noBtn.addEventListener("click", () => {
+      noCount++;
+      question.textContent = noTexts[Math.min(noCount - 1, noTexts.length - 1)];
+
+      // Shrink No button
+      const noSize = Math.max(16 - noCount * 2, 6);
+      noBtn.style.fontSize = `${noSize}px`;
+
+      // Enlarge Yes button
+      const yesSize = 24 + noCount * 4;
+      yesBtn.style.fontSize = `${yesSize}px`;
+    });
+  </script>
+</body>
+</html>
